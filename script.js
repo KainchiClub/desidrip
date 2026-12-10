@@ -1,16 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const videos = document.querySelectorAll("video");
-  videos.forEach((video) => {
-    video.muted = true;
-    video.playsInline = true;
-    const tryPlay = () => {
-      video.play().catch(() => {});
-    };
+  const heroVideo = document.getElementById("heroPourVideo");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
+    const tryPlay = () => heroVideo.play().catch(() => {});
     tryPlay();
-    video.addEventListener("canplay", tryPlay, { once: true });
-  });
+    heroVideo.addEventListener("canplay", tryPlay, { once: true });
+  }
 
-  // Active left progress indicator on scroll
   const sections = ["hero-top", "find-balance", "your-moment"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -34,7 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateActiveDot, { passive: true });
   updateActiveDot();
 
-  // Order box modal
   const orderModal = document.getElementById("orderModal");
   const orderBoxBtn = document.getElementById("orderBoxBtn");
   const closeModalBtn = document.getElementById("closeModalBtn");
@@ -69,9 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   closeModalBtn?.addEventListener("click", closeModal);
-  confirmBoxBtn?.addEventListener("click", () => {
-    closeModal();
-  });
+  confirmBoxBtn?.addEventListener("click", closeModal);
 
   orderModal?.addEventListener("click", (e) => {
     if (e.target === orderModal) closeModal();
