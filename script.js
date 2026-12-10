@@ -1,109 +1,79 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Video fallback to canvas if a video file is missing or cannot play
-  const mediaPairs = [
-    { videoId: "heroPourVideo", canvasId: "pourCanvas", mode: "pour" },
-    { videoId: "miniGlassVideo", canvasId: "miniGlassCanvas", mode: "swirl" },
-    { videoId: "balancePourVideo", canvasId: "balancePourCanvas", mode: "cream" }
-  ];
-
-  mediaPairs.forEach(({ videoId, canvasId, mode }) => {
-    const video = document.getElementById(videoId);
-    const canvas = document.getElementById(canvasId);
-    if (!video || !canvas) return;
-
-    const activateFallback = () => {
-      video.classList.add("hidden");
-      canvas.classList.remove("hidden");
-      drawCoffeeAnimation(canvas, mode);
+  const videos = document.querySelectorAll("video");
+  videos.forEach((video) => {
+    video.muted = true;
+    video.playsInline = true;
+    const tryPlay = () => {
+      video.play().catch(() => {});
     };
-
-    video.addEventListener("error", activateFallback, { once: true });
-    video.play().catch(() => {});
+    tryPlay();
+    video.addEventListener("canplay", tryPlay, { once: true });
   });
 
-  // Showcase canvases
-  document.querySelectorAll(".swirl-canvas").forEach((canvas) => {
-    const mode = canvas.dataset.mode || "swirl";
-    drawCoffeeAnimation(canvas, mode);
-  });
+  // Active left progress indicator on scroll
+  const sections = ["hero-top", "find-balance", "your-moment"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const railDots = Array.from(document.querySelectorAll(".rail-dot"));
 
-  // Carousel controls
-  const track = document.getElementById("stageTrack");
-  const slides = track ? Array.from(track.children) : [];
-  const prevBtn = document.getElementById("prevSlide");
-  const nextBtn = document.getElementById("nextSlide");
-  const dotsContainer = document.getElementById("stageDots");
+  const updateActiveDot = () => {
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    let activeId = "hero-top";
 
-  let currentIndex = 0;
-
-  if (slides.length > 0 && dotsContainer) {
-    slides.forEach((_, idx) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = `stage-dot${idx === 0 ? " active" : ""}`;
-      dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
-      dot.addEventListener("click", () => goToSlide(idx));
-      dotsContainer.appendChild(dot);
+    sections.forEach((sec) => {
+      if (sec.offsetTop <= scrollPos) {
+        activeId = sec.id;
+      }
     });
-  }
 
-  function goToSlide(index) {
-    if (!track || slides.length === 0) return;
-    currentIndex = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    railDots.forEach((dot) => {
+      dot.classList.toggle("active", dot.dataset.section === activeId);
+    });
+  };
 
-    if (dotsContainer) {
-      Array.from(dotsContainer.children).forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === currentIndex);
-      });
-    }
-  }
+  window.addEventListener("scroll", updateActiveDot, { passive: true });
+  updateActiveDot();
 
-  prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
-  nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
-
-  // Simple login prompt interaction
+  // Order box modal
+  const orderModal = document.getElementById("orderModal");
+  const orderBoxBtn = document.getElementById("orderBoxBtn");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const confirmBoxBtn = document.getElementById("confirmBoxBtn");
   const loginBtn = document.getElementById("loginBtn");
+
+  const openModal = (title, desc) => {
+    if (!orderModal) return;
+    const titleEl = document.getElementById("modalTitle");
+    const descEl = document.getElementById("modalDesc");
+    if (titleEl && title) titleEl.textContent = title;
+    if (descEl && desc) descEl.textContent = desc;
+    orderModal.classList.remove("hidden");
+  };
+
+  const closeModal = () => {
+    orderModal?.classList.add("hidden");
+  };
+
+  orderBoxBtn?.addEventListener("click", () => {
+    openModal(
+      "Desi Drip Pantry Box",
+      "6 small-batch cold brew bottles with free shipping and 15% Weekly Ritual savings."
+    );
+  });
+
   loginBtn?.addEventListener("click", () => {
-    alert("Desi Drip member portal is coming soon.");
+    openModal(
+      "Member Ritual Access",
+      "Manage your recurring Desi Drip cold brew drops and upcoming deliveries."
+    );
+  });
+
+  closeModalBtn?.addEventListener("click", closeModal);
+  confirmBoxBtn?.addEventListener("click", () => {
+    closeModal();
+  });
+
+  orderModal?.addEventListener("click", (e) => {
+    if (e.target === orderModal) closeModal();
   });
 });
-
-function drawCoffeeAnimation(canvas, mode) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let tick = 0;
-
-  function render() {
-    tick += 0.025;
-    const { width, height } = canvas;
-
-    const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, "#2a1b12");
-    grad.addColorStop(1, "#140c08");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    const cx = width * 0.5;
-    const cy = height * 0.52;
-    const maxR = Math.min(width, height) * 0.36;
-
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      const radius = maxR * (0.35 + i * 0.11);
-      const offset = Math.sin(tick + i * 0.8) * 10;
-      ctx.arc(cx + offset * 0.4, cy + offset * 0.3, radius, 0, Math.PI * 2);
-      ctx.strokeStyle =
-        mode === "cream"
-          ? `rgba(244, 226, 200, ${0.42 - i * 0.05})`
-          : `rgba(196, 134, 84, ${0.45 - i * 0.06})`;
-      ctx.lineWidth = mode === "pour" ? 3 : 2;
-      ctx.stroke();
-    }
-
-    requestAnimationFrame(render);
-  }
-
-  render();
-}
