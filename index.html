@@ -15,14 +15,12 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Left Vertical Progress Rail -->
   <aside class="rail-dots" aria-label="Section Progress">
     <a href="#hero-top" class="rail-dot active" data-section="hero-top" aria-label="Top Hero"></a>
     <a href="#find-balance" class="rail-dot" data-section="find-balance" aria-label="Find Your Balance"></a>
     <a href="#your-moment" class="rail-dot" data-section="your-moment" aria-label="Your Moment Served"></a>
   </aside>
 
-  <!-- Top Navigation -->
   <header class="topbar">
     <div class="container nav-row">
       <a href="#hero-top" class="brand">
@@ -46,7 +44,7 @@
   </header>
 
   <main>
-    <!-- Band 1: Editorial Hero + Mini Glass -->
+    <!-- Band 1: Clean Editorial Hero + Subtle Note Card -->
     <section class="hero-band" id="hero-top">
       <div class="container hero-top-grid">
         <div class="hero-main-card">
@@ -76,23 +74,16 @@
           </div>
         </div>
 
-        <div class="mini-glass-card">
-          <video
-            id="miniGlassVideo"
-            class="media-cover"
-            src="mini-glass.mp4"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="auto"
-          ></video>
-          <div class="media-vignette"></div>
-        </div>
+        <aside class="hero-side-note">
+          <span class="side-tag">18-HR STEEP</span>
+          <p class="side-quote">Small-batch Indian roast steeped slow for low acidity and velvet depth.</p>
+          <div class="side-divider"></div>
+          <span class="side-meta">Chilled &bull; Ready to Pour</span>
+        </aside>
       </div>
     </section>
 
-    <!-- Band 2: Find Your Balance (Rich Espresso Card + Pour Video) -->
+    <!-- Band 2: Find Your Balance (Clean Split Card Without Extra Video) -->
     <section class="balance-band" id="find-balance">
       <div class="container">
         <div class="balance-card">
@@ -106,42 +97,26 @@
             <a href="#your-moment" class="btn btn-terracotta">Find Your Drip</a>
           </div>
 
-          <div class="balance-media">
-            <video
-              id="balancePourVideo"
-              class="media-cover"
-              src="balance-pour.mp4"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="auto"
-            ></video>
-            <div class="balance-overlay-badge">
-              <span>COLD BREW</span>
-              <strong>Small-Batch Concentrate</strong>
+          <div class="balance-feature-panel">
+            <div class="tasting-row">
+              <span class="tasting-label">ROAST PROFILE</span>
+              <strong>Dark Cacao &amp; Roasted Hazelnut</strong>
+            </div>
+            <div class="tasting-row">
+              <span class="tasting-label">SERVE STYLE</span>
+              <strong>Over Ice, Splash of Cold Milk, or Neat</strong>
+            </div>
+            <div class="tasting-row">
+              <span class="tasting-label">CRAFT</span>
+              <strong>Zero Artificial Sweeteners &bull; Smooth Finish</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 3: Your Moment, Served (Full Warm Dark Roast Showcase) -->
+    <!-- Band 3: Your Moment, Served (Calm Warm Dark Showcase) -->
     <section class="moment-band" id="your-moment">
-      <div class="moment-backdrop">
-        <video
-          id="momentBgVideo"
-          class="media-cover moment-bg-video"
-          src="hero-pour.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="auto"
-        ></video>
-        <div class="moment-scrim"></div>
-      </div>
-
       <div class="container moment-content">
         <div class="moment-left">
           <span class="eyebrow eyebrow-warm">Your First Pour Starts Here</span>
@@ -154,32 +129,19 @@
         </div>
 
         <div class="moment-right">
-          <div class="moment-glass-frame">
-            <video
-              id="momentGlassVideo"
-              class="media-cover"
-              src="balance-pour.mp4"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="auto"
-            ></video>
-          </div>
-
           <div class="moment-bottle-card">
             <div class="bottle-cap-strip"></div>
             <div class="bottle-body-copy">
               <span class="bottle-kicker">DESI DRIP</span>
               <strong>COLD<br />BREW</strong>
-              <small>18-Hr Slow Steep</small>
+              <small>Small-Batch Reserve</small>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bottom Bundle Bar -->
+    <!-- Band 4: Bundle Bar -->
     <section class="bundle-band" id="bundle-bar">
       <div class="container">
         <div class="bundle-bar">
@@ -206,7 +168,6 @@
     </section>
   </main>
 
-  <!-- Simple Order Modal -->
   <div class="modal-backdrop hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
