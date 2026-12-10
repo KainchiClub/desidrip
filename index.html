@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desi Drip — Let the good stuff flow.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <a href="#" class="brand">
+        <span class="brand-icon">D</span>
+        <span class="brand-name">Desi Drip</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#featured">Featured</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#flavors">Flavors</a>
+        <a href="#bundle">Bundle</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button type="button" class="btn btn-ghost" id="loginBtn">Log in</button>
+        <a href="#bundle" class="btn btn-dark">Start Your Box</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="featured">
+      <div class="container hero-grid">
+        <div class="hero-left-card" id="heroPourCard">
+          <div class="step-badge">1</div>
+          <video
+            id="heroPourVideo"
+            class="media-video"
+            src="hero-pour.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          ></video>
+          <canvas id="pourCanvas" class="hidden" width="460" height="620" aria-label="Desi Drip pouring visual"></canvas>
+          <div class="bottle-tag">
+            <span class="bottle-label">DESI DRIP</span>
+            <span class="bottle-sub">Slow-Steeped Cold Brew</span>
+          </div>
+        </div>
+
+        <div class="hero-top-right">
+          <div class="hero-copy">
+            <span class="kicker">DESI DRIP SIGNATURE</span>
+            <h1>Let the good<br />stuff flow.</h1>
+            <p class="hero-desc">
+              Slow-steeped coffee. Deep flavor,<br />
+              A smoother daily ritual.
+            </p>
+            <a href="#how-it-works" class="btn btn-dark">Meet Desi Drip</a>
+          </div>
+
+          <div class="hero-glass-card">
+            <video
+              id="miniGlassVideo"
+              class="media-video"
+              src="mini-glass.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <canvas id="miniGlassCanvas" class="hidden" width="260" height="240" aria-label="Desi Drip glass swirl"></canvas>
+          </div>
+        </div>
+
+        <div class="hero-balance-card">
+          <div class="balance-text">
+            <h2>Find Your<br />Balance</h2>
+            <p>
+              Rich flavor, bold balance,<br />
+              and a smoother daily ritual.
+            </p>
+            <a href="#flavors" class="btn btn-light-outline">Explore Desi Drip</a>
+          </div>
+
+          <div class="balance-visual">
+            <video
+              id="balancePourVideo"
+              class="media-video"
+              src="balance-pour.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <canvas id="balancePourCanvas" class="hidden" width="480" height="270" aria-label="Desi Drip balance pour"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="how-it-works">
+      <div class="container">
+        <div class="showcase-stage" id="showcaseStage">
+          <button type="button" class="stage-arrow prev-arrow" id="prevSlide" aria-label="Previous Slide">&larr;</button>
+
+          <div class="stage-track" id="stageTrack">
+            <article class="slide">
+              <div class="slide-left">
+                <span class="kicker light-kicker">Desi Drip Drop 01</span>
+                <h2>Your Moment,<br />Served</h2>
+                <p>
+                  Unapologetic coffee flavor, brewed<br />
+                  in small batches for effortless daily<br />
+                  enjoyment.
+                </p>
+                <a href="#bundle" class="btn btn-light-outline">Order Desi Drip</a>
+              </div>
+              <div class="slide-right">
+                <canvas class="swirl-canvas" data-mode="swirl" width="620" height="460"></canvas>
+                <div class="bottle-standee">
+                  <div class="standee-cap"></div>
+                  <div class="standee-body">
+                    <span>DESI</span>
+                    <strong>DRIP</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="slide-left">
+                <span class="kicker light-kicker">Desi Drip Drop 02</span>
+                <h2>Cream Swirl.<br />Zero Bitterness.</h2>
+                <p>
+                  Chilled milk folding into deep<br />
+                  cold-steeped concentrate with a<br />
+                  clean, chocolatey finish.
+                </p>
+                <a href="#bundle" class="btn btn-light-outline">Explore Velvet Roast</a>
+              </div>
+              <div class="slide-right">
+                <canvas class="swirl-canvas" data-mode="cream" width="620" height="460"></canvas>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="slide-left">
+                <span class="kicker light-kicker">Desi Drip Drop 03</span>
+                <h2>Cold-Steeped.<br />Pour &amp; Enjoy.</h2>
+                <p>
+                  Steeped slowly for 18 hours so<br />
+                  every pour stays smooth over ice<br />
+                  from first sip to last.
+                </p>
+                <a href="#bundle" class="btn btn-light-outline">Build Your Box</a>
+              </div>
+              <div class="slide-right">
+                <canvas class="swirl-canvas" data-mode="pour" width="620" height="460"></canvas>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="stage-arrow next-arrow" id="nextSlide" aria-label="Next Slide">&rarr;</button>
+
+          <div class="stage-dots" id="stageDots" aria-label="Slide Indicators"></div>
+        </div>
+
+        <div class="showcase-footer-bar" id="flavors">
+          <div class="footer-col">
+            <strong>Starter Box</strong>
+            <span>6 bottles &bull; Chilled delivery</span>
+          </div>
+          <div class="footer-col">
+            <strong>Weekly Ritual</strong>
+            <span>Save 15% on every Desi Drip drop</span>
+          </div>
+          <div class="footer-col right-align">
+            <a href="#bundle" class="btn btn-dark" id="bundle">Order Desi Drip</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
